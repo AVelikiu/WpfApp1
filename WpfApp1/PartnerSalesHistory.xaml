@@ -1,0 +1,48 @@
+﻿<Window x:Class="WpfApp1.PartnerSalesHistory"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="История продаж партнёра"
+        Height="500"
+        Width="800"
+        Background="#ffff"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock x:Name="HeaderText"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Foreground="#67BA80"
+                   Margin="0 0 0 10"/>
+
+        <!-- Таблица с историей продаж -->
+        <DataGrid x:Name="SalesGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="None"
+                  HeadersVisibility="Column"
+                  Background="#FFFFFF"
+                  Foreground="#67BA80"
+                  RowBackground="#F4E8D3"
+                  AlternatingRowBackground="#F4E8D3">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Наименование продукции"
+                                    Binding="{Binding ProductName}"
+                                    Width="*"/>
+                <DataGridTextColumn Header="Количество"
+                                    Binding="{Binding Quantity}"
+                                    Width="100"/>
+                <DataGridTextColumn Header="Дата продажи"
+                                    Binding="{Binding SaleDate, StringFormat=d}"
+                                    Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
